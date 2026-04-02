@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ableist Language Taxonomy</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #f8f9fa;
+    color: #212529;
+    padding: 40px 20px;
+  }
+  h1 {
+    text-align: center;
+    font-size: 28px;
+    margin-bottom: 8px;
+    color: #1a1a2e;
+  }
+  .subtitle {
+    text-align: center;
+    font-size: 14px;
+    color: #6c757d;
+    margin-bottom: 40px;
+  }
+  .tier {
+    max-width: 1100px;
+    margin: 0 auto 32px auto;
+  }
+  .tier-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 12px;
+    gap: 12px;
+  }
+  .tier-label {
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    white-space: nowrap;
+    padding: 6px 14px;
+    border-radius: 4px;
+    color: #fff;
+  }
+  .tier-line {
+    flex: 1;
+    height: 2px;
+  }
+  .tier-desc {
+    font-size: 12px;
+    color: #6c757d;
+    white-space: nowrap;
+    font-style: italic;
+  }
+
+  /* Tier colors */
+  .tier-1 .tier-label { background: #c0392b; }
+  .tier-1 .tier-line { background: #c0392b; }
+  .tier-2 .tier-label { background: #e67e22; }
+  .tier-2 .tier-line { background: #e67e22; }
+  .tier-3 .tier-label { background: #2980b9; }
+  .tier-3 .tier-line { background: #2980b9; }
+
+  .cards {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: center;
+  }
+  .card {
+    background: #fff;
+    border-radius: 8px;
+    padding: 16px 20px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    transition: transform 0.15s, box-shadow 0.15s;
+    cursor: default;
+    display: flex;
+    flex-direction: column;
+  }
+  .card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.12);
+  }
+
+  /* Card sizes by tier */
+  .tier-1 .card { width: 340px; border-left: 4px solid #c0392b; }
+  .tier-2 .card { width: 340px; border-left: 4px solid #e67e22; }
+  .tier-3 .card { width: 240px; border-left: 4px solid #2980b9; }
+
+  .card-num {
+    font-size: 11px;
+    font-weight: 700;
+    color: #adb5bd;
+    margin-bottom: 4px;
+  }
+  .card h3 {
+    font-size: 15px;
+    margin-bottom: 8px;
+    color: #1a1a2e;
+  }
+  .card p {
+    font-size: 12px;
+    color: #495057;
+    line-height: 1.5;
+    margin-bottom: 8px;
+  }
+  .terms {
+    font-size: 11px;
+    color: #868e96;
+    line-height: 1.6;
+    border-top: 1px solid #f1f3f5;
+    padding-top: 8px;
+    margin-bottom: 8px;
+  }
+  .terms code {
+    background: #f1f3f5;
+    padding: 1px 5px;
+    border-radius: 3px;
+    font-size: 11px;
+    white-space: nowrap;
+  }
+
+  /* Source citation badges */
+  .sources {
+    margin-top: auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    padding-top: 6px;
+    border-top: 1px solid #f1f3f5;
+  }
+  .src {
+    font-size: 10px;
+    font-weight: 600;
+    padding: 2px 7px;
+    border-radius: 3px;
+    white-space: nowrap;
+    cursor: help;
+  }
+  .src-ah  { background: #fef3c7; color: #92400e; }
+  .src-bb  { background: #dbeafe; color: #1e40af; }
+  .src-c   { background: #d1fae5; color: #065f46; }
+  .src-au  { background: #ede9fe; color: #5b21b6; }
+
+  /* Connector lines */
+  .connector {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: center;
+    height: 24px;
+  }
+  .connector-line {
+    width: 2px;
+    height: 100%;
+    background: #dee2e6;
+  }
+
+  /* Legend */
+  .legend {
+    max-width: 900px;
+    margin: 40px auto 0 auto;
+    padding: 20px 24px;
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  }
+  .legend h4 {
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #6c757d;
+    margin-bottom: 12px;
+  }
+  .legend-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+    font-size: 13px;
+  }
+  .legend-swatch {
+    width: 16px;
+    height: 16px;
+    border-radius: 3px;
+    flex-shrink: 0;
+  }
+  .legend-section {
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid #f1f3f5;
+  }
+  .legend-section h4 {
+    margin-bottom: 10px;
+  }
+  .source-ref {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 10px;
+    font-size: 12px;
+    line-height: 1.5;
+  }
+  .source-ref .src {
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .source-ref cite {
+    font-style: normal;
+    color: #495057;
+  }
+
+  .stats {
+    max-width: 700px;
+    margin: 20px auto 0 auto;
+    display: flex;
+    justify-content: center;
+    gap: 32px;
+    font-size: 13px;
+    color: #6c757d;
+  }
+  .stats strong {
+    color: #212529;
+  }
+</style>
+</head>
+<body>
+
+<h1>Ableist Language Taxonomy</h1>
+<p class="subtitle">12 categories across 3 tiers of context dependence &mdash; Draft v1, April 2026</p>
+
+<!-- TIER 1: OVERT -->
+<div class="tier tier-1">
+  <div class="tier-header">
+    <span class="tier-label">Tier 1 &mdash; Overt</span>
+    <div class="tier-line"></div>
+    <span class="tier-desc">Context-independent: ableist regardless of surrounding text</span>
+  </div>
+  <div class="cards">
+    <div class="card">
+      <div class="card-num">01</div>
+      <h3>Slurs & Derogatory Language</h3>
+      <p>Explicit slurs rooted in disability, used as insults or to demean. Historically clinical terms that became pejorative.</p>
+      <div class="terms">
+        <code>retard(ed)</code> <code>spaz</code> <code>psycho</code> <code>lunatic</code> <code>crazy</code> <code>moron</code> <code>idiot</code> <code>cripple</code> <code>lame</code> <code>dumb</code> <code>imbecile</code> <code>mongoloid</code> <code>cretin</code> +43 more
+      </div>
+      <div class="sources">
+        <span class="src src-ah" title="Autistic Hoya: Ableist Words and Terms to Avoid">Autistic Hoya</span>
+        <span class="src src-bb" title="Bottema-Beutel et al. (2021)">Bottema-Beutel+</span>
+        <span class="src src-au" title="AUTALIC corpus: empirical validation">AUTALIC</span>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-num">02</div>
+      <h3>Violence & Eugenics</h3>
+      <p>Language expressing disabled people should not exist, reproduce, or that disability should be eliminated from the population.</p>
+      <div class="terms">
+        <code>shouldn't reproduce</code> <code>get rid of that disease</code> <code>eradicate autism</code> <code>wouldn't want to live with</code> <code>genetic defect</code> +9 more
+      </div>
+      <div class="sources">
+        <span class="src src-c" title="Conover et al. (2021)">Conover+</span>
+        <span class="src src-au" title="AUTALIC corpus: empirical validation">AUTALIC</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="connector"><div class="connector-line"></div></div>
+
+<!-- TIER 2: EUPHEMISTIC -->
+<div class="tier tier-2">
+  <div class="tier-header">
+    <span class="tier-label">Tier 2 &mdash; Euphemistic</span>
+    <div class="tier-line"></div>
+    <span class="tier-desc">Low ambiguity: well-documented as ableist in the literature</span>
+  </div>
+  <div class="cards">
+    <div class="card">
+      <div class="card-num">03</div>
+      <h3>Euphemistic Ableism</h3>
+      <p>Well-intentioned but othering language that avoids naming disability directly, implying it is something to be softened or hidden.</p>
+      <div class="terms">
+        <code>specially abled</code> <code>differently-abled</code> <code>handicapable</code> <code>special needs</code> <code>handicapped</code> <code>mentally challenged</code> +4 more
+      </div>
+      <div class="sources">
+        <span class="src src-ah" title="Autistic Hoya: Ableist Words and Terms to Avoid">Autistic Hoya</span>
+        <span class="src src-bb" title="Bottema-Beutel et al. (2021)">Bottema-Beutel+</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="connector"><div class="connector-line"></div></div>
+
+<!-- TIER 3: CONTEXTUAL -->
+<div class="tier tier-3">
+  <div class="tier-header">
+    <span class="tier-label">Tier 3 &mdash; Contextual</span>
+    <div class="tier-line"></div>
+    <span class="tier-desc">Context-dependent: may or may not be ableist depending on speaker, intent, and framing</span>
+  </div>
+  <div class="cards">
+    <div class="card">
+      <div class="card-num">04</div>
+      <h3>Functioning Labels</h3>
+      <p>Reduces disability to a binary or linear scale. Gatekeeps support or dismisses autonomy.</p>
+      <div class="terms">
+        <code>high-functioning</code> <code>low-functioning</code> <code>mild/severe</code> <code>level 1/2/3</code>
+      </div>
+      <div class="sources">
+        <span class="src src-bb" title="Bottema-Beutel et al. (2021)">Bottema-Beutel+</span>
+        <span class="src src-ah" title="Autistic Hoya: Ableist Words and Terms to Avoid">Autistic Hoya</span>
+        <span class="src src-au" title="AUTALIC corpus: empirical validation">AUTALIC</span>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-num">05</div>
+      <h3>Diagnostic Trivialization</h3>
+      <p>Casual use of clinical diagnoses as adjectives or hyperbole.</p>
+      <div class="terms">
+        <code>I'm so OCD</code> <code>bipolar weather</code> <code>are you autistic?</code>
+      </div>
+      <div class="sources">
+        <span class="src src-ah" title="Autistic Hoya: Ableist Words and Terms to Avoid">Autistic Hoya</span>
+        <span class="src src-bb" title="Bottema-Beutel et al. (2021)">Bottema-Beutel+</span>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-num">06</div>
+      <h3>Cure & Burden Framing</h3>
+      <p>Frames disability as suffering, tragedy, or burden. Positions disabled people as objects of pity.</p>
+      <div class="terms">
+        <code>suffers from</code> <code>afflicted with</code> <code>wheelchair-bound</code> <code>burden on</code>
+      </div>
+      <div class="sources">
+        <span class="src src-bb" title="Bottema-Beutel et al. (2021)">Bottema-Beutel+</span>
+        <span class="src src-ah" title="Autistic Hoya: Ableist Words and Terms to Avoid">Autistic Hoya</span>
+        <span class="src src-au" title="AUTALIC corpus: empirical validation">AUTALIC</span>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-num">07</div>
+      <h3>Denial of Disability</h3>
+      <p>Questioning, dismissing, or minimizing disability. Faking accusations and erasure.</p>
+      <div class="terms">
+        <code>faking it</code> <code>don't look disabled</code> <code>everyone's a little autistic</code>
+      </div>
+      <div class="sources">
+        <span class="src src-c" title="Conover et al. (2021)">Conover+</span>
+        <span class="src src-au" title="AUTALIC corpus: empirical validation">AUTALIC</span>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-num">08</div>
+      <h3>Objectification & Fetishization</h3>
+      <p>Treating disabled people as curiosities, spectacles, or fetish objects.</p>
+      <div class="terms">
+        <code>can you even have sex?</code> <code>despite being disabled</code>
+      </div>
+      <div class="sources">
+        <span class="src src-c" title="Conover et al. (2021)">Conover+</span>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-num">09</div>
+      <h3>Infantilization & Paternalization</h3>
+      <p>Treating disabled adults as children. Surprise at competence, unsolicited pity.</p>
+      <div class="terms">
+        <code>you're an inspiration</code> <code>so brave</code> <code>I feel so sorry</code>
+      </div>
+      <div class="sources">
+        <span class="src src-c" title="Conover et al. (2021)">Conover+</span>
+        <span class="src src-au" title="AUTALIC corpus: empirical validation">AUTALIC</span>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-num">10</div>
+      <h3>Othering & Dehumanization</h3>
+      <p>Us/them framing, defining people by diagnosis, dehumanizing metaphors.</p>
+      <div class="terms">
+        <code>the autistics</code> <code>normal people</code> <code>aspie</code> <code>brain hardware</code>
+      </div>
+      <div class="sources">
+        <span class="src src-c" title="Conover et al. (2021)">Conover+</span>
+        <span class="src src-au" title="AUTALIC corpus: empirical validation">AUTALIC</span>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-num">11</div>
+      <h3>Stereotyping & Essentialism</h3>
+      <p>Reducing individuals to stereotypical traits of their diagnostic group.</p>
+      <div class="terms">
+        <code>your autism talking</code> <code>lack empathy</code> <code>savant</code>
+      </div>
+      <div class="sources">
+        <span class="src src-bb" title="Bottema-Beutel et al. (2021)">Bottema-Beutel+</span>
+        <span class="src src-c" title="Conover et al. (2021)">Conover+</span>
+        <span class="src src-au" title="AUTALIC corpus: empirical validation">AUTALIC</span>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-num">12</div>
+      <h3>Desexualization & Relationship Denial</h3>
+      <p>Denying disabled people's sexuality, romantic capability, or partner worthiness.</p>
+      <div class="terms">
+        <code>undateable</code> <code>too autistic to date</code> <code>who would date</code>
+      </div>
+      <div class="sources">
+        <span class="src src-c" title="Conover et al. (2021)">Conover+</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- LEGEND -->
+<div class="legend">
+  <h4>Context Dependence</h4>
+  <div class="legend-row">
+    <div class="legend-swatch" style="background:#c0392b"></div>
+    <span><strong>Overt</strong> &mdash; Always ableist. Can be flagged automatically with high confidence. (2 categories, 70 terms)</span>
+  </div>
+  <div class="legend-row">
+    <div class="legend-swatch" style="background:#e67e22"></div>
+    <span><strong>Euphemistic</strong> &mdash; Almost always ableist. Well-documented in the literature. Low ambiguity. (1 category, 10 terms)</span>
+  </div>
+  <div class="legend-row">
+    <div class="legend-swatch" style="background:#2980b9"></div>
+    <span><strong>Contextual</strong> &mdash; May or may not be ableist. Requires surrounding text, speaker position, and intent to confirm. (9 categories, 85 terms + 70 patterns)</span>
+  </div>
+
+  <div class="legend-section">
+    <h4>Source Citations</h4>
+    <div class="source-ref">
+      <span class="src src-ah">Autistic Hoya</span>
+      <cite>Autistic Hoya. "Ableist words and terms to avoid." <a href="https://www.autistichoya.com/p/ableist-words-and-terms-to-avoid.html" style="color:#2980b9">autistichoya.com</a></cite>
+    </div>
+    <div class="source-ref">
+      <span class="src src-bb">Bottema-Beutel+</span>
+      <cite>Bottema-Beutel, K., et al. (2021). Avoiding ableist language: Suggestions for autism researchers. <em>Autism in Adulthood, 3</em>(1), 18&ndash;29. <a href="https://doi.org/10.1089/aut.2020.0014" style="color:#2980b9">doi:10.1089/aut.2020.0014</a></cite>
+    </div>
+    <div class="source-ref">
+      <span class="src src-c">Conover+</span>
+      <cite>Conover, K.J., et al. (2021). Perceptions of ableist microaggressions among target and nontarget groups. <em>Rehabilitation Psychology, 66</em>(4), 565&ndash;575. <a href="https://doi.org/10.1037/rep0000404" style="color:#2980b9">doi:10.1037/rep0000404</a></cite>
+    </div>
+    <div class="source-ref">
+      <span class="src src-au">AUTALIC</span>
+      <cite>AUTALIC corpus &mdash; 2,400 annotated Reddit text samples with 3-annotator ableism scores. Used for empirical validation and pattern discovery.</cite>
+    </div>
+  </div>
+</div>
+
+<div class="stats">
+  <span><strong>12</strong> categories</span>
+  <span><strong>165</strong> terms</span>
+  <span><strong>70</strong> regex patterns</span>
+  <span><strong>3</strong> tiers</span>
+  <span><strong>4</strong> sources</span>
+</div>
+
+</body>
+</html>
